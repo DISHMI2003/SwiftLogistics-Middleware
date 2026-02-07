@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # Order Service (Member 1)
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    depends_on:
+      - kafka
+    networks:
+      - app-network
+
+  # Kafka (Member 3) - basic single node for prototype
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - app-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - app-network
+
+  # Placeholder for mocks (Member 2,3,4 will add later)
+  mock-cms:
+    build:
+      context: ./mock-cms
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"  # example port
+
+  mock-ros:
+    build:
+      context: ./mock-ros
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8082"
+
+  mock-wms:
+    build:
+      context: ./mock-wms
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8083"
+
+  # UI (Member 4)
+  client-ui:
+    build:
+      context: ./client-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"  # if React
+
+networks:
+  app-network:
+    driver: bridge
+    # SwiftLogistics docker-compose skeleton - Member 6
+# Order Service will be added when Member 1 branch is merged/pulled
+# Mocks & UI will be added by others
