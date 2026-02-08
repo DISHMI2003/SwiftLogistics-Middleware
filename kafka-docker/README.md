@@ -6,7 +6,9 @@
 
 \- Topic: test-topic
 
-\- Test message: Hello from Ushari!
+\- Test message: Hello kafka!
+                 Docker is working!
 
 \- Proof: See screenshots
+
 
