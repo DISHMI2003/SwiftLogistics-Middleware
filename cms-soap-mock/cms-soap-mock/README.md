@@ -20,12 +20,7 @@ Used for the Middleware Architecture assignment (SCS2314) – SwiftTrack prototy
 ## Prerequisites
 - Java 17 or 21 installed
 - Maven (or use included wrapper `mvnw`)
-- VS Code / IntelliJ / Eclipse (recommended: VS Code with Java Extension Pack)
+- VS Code 
 
-## How to Run
 
-1. **Clone or open the project**
-   ```bash
-   # If using git (optional)
-   git clone <your-repo-url>
    cd cms-soap-mock
