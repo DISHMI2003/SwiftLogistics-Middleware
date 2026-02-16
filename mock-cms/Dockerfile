@@ -1,12 +1,14 @@
-FROM maven:3.9.9-eclipse-temurin-21 AS builder
-WORKDIR /build
-COPY pom.xml .
-COPY src ./src
-RUN mvn clean package -DskipTests
+FROM python:3.11-slim
 
-FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=builder /build/target/*.jar app.jar
+
+# Copy all files in the mock-cms folder (e.g., index.html, any static files)
+COPY . .
+
 EXPOSE 8081
-ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Run Python's built-in HTTP server on port 8081
+CMD ["python3", "-m", "http.server", "8081", "--bind", "0.0.0.0"]
+
+
 
