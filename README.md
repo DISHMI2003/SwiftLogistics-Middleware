@@ -9,8 +9,15 @@ Day 8 complete: Order Service successfully calls Member 2's real CMS SOAP mock.
 - Camel processes JSON
 - SOAP request → `http://localhost:8085/ws`
 - Response from mock: fake order ID + "Created Successfully"
+## Example Request (Postman)
 
-
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+{
+  "orderId": 1400,
+  "customer": "Safiya",
+  "item": "Watch"
+}
 
 ## Example Response
 
@@ -56,4 +63,5 @@ After successfully calling the real SOAP-based CMS mock service, publish the res
 - Full end-to-end flow: REST → SOAP → Kafka now working
 
 **Key Logs (Proof of Success)**
+
 
