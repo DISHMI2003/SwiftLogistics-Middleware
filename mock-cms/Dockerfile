@@ -1,12 +1,12 @@
-FROM python:3.12-alpine
+FROM maven:3.9.9-eclipse-temurin-21 AS builder
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
 
+FROM eclipse-temurin:21-jre
 WORKDIR /app
-
-# Optional: copy any mock files / static content
-COPY . .
-
-# Expose the port you'll use
-EXPOSE 8082
-
-CMD ["python3", "-m", "http.server", "8082"]
+COPY --from=builder /build/target/*.jar app.jar
+EXPOSE 8081
+ENTRYPOINT ["java", "-jar", "app.jar"]
 
