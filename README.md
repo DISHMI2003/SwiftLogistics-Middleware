@@ -13,3 +13,14 @@ echo "- Member 6: Coordination + Report" >> README.md
    ```bash
    git checkout 23000295
    git pull origin 23000295
+   ## Inter-Service Connectivity Tests (Completed)
+
+From host (PowerShell):
+- curl http://postgres:5432 → fails (name not resolved – correct isolation)
+- curl http://mock-cms:8081 → fails (name not resolved – correct)
+
+From inside order-service container:
+- curl telnet://postgres:5432 → Connected
+- curl telnet://kafka:9092 → Connected
+- curl http://mock-cms:8081 → returns HTML ("Mock CMS is running!")
+- Same for mock-ros:8082 and mock-wms:8083
