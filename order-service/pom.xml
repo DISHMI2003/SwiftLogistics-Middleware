@@ -51,6 +51,15 @@
 			<artifactId>camel-jackson-starter</artifactId>
 			<version>4.5.0</version>  <!-- same version as your other Camel deps -->
 		</dependency>
+		<!-- Camel Kafka -->
+		<dependency>
+			<groupId>org.apache.camel.springboot</groupId>
+			<artifactId>camel-kafka-starter</artifactId>
+			<version>4.5.0</version>
+		</dependency>
+
+		<!-- For .marshal().json() - converts body to JSON string -->
+		
 		<!-- <dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>

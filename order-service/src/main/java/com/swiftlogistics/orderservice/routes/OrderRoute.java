@@ -63,8 +63,13 @@ from("direct:processOrder")
 })
 
 .to("cxf:http://localhost:8085/ws?wsdlURL=http://localhost:8085/ws/cms.wsdl&dataFormat=MESSAGE&loggingFeatureEnabled=true")    .log("Member 1 - Real SOAP response from CMS mock: ${body}")
+.log("Member 1 - Real SOAP response from CMS mock: ${body}")
+.convertBodyTo(String.class)                      // convert InputStreamCache → String
+.marshal().json()                                 // convert SOAP response (XML) → JSON string
+    .to("kafka:order-created?brokers=localhost:9092") // send to Kafka
+    .log("Member 1 - Published order to Kafka topic order-created")
 
-    .setBody(simple("Order processed via real SOAP: ${body}"))
+    .setBody(simple("Order processed via real SOAP and published to Kafka"))
     .log("Member 1 - Camel finished processing");
     }
 }

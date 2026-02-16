@@ -48,3 +48,20 @@ cd C:\swiftlogistics\cms-soap-mock
 
 PowerShellcd C:\swiftlogistics\team-repo\SwiftLogistics-Middleware\order-service
 ./mvnw spring-boot:run
+
+
+
+## Day 9 – Integrate Kafka Publish after Successful SOAP Call
+
+**Objective**  
+After successfully calling the real SOAP-based CMS mock service, publish the result (order confirmation) to a Kafka topic named `order-created`.
+
+**Achievements**
+- Connected to real SOAP endpoint (`http://localhost:8085/ws`) using Camel CXF component
+- Sent properly formatted SOAP request with dynamic `clientId`, `items`, and `deliveryAddress`
+- Received valid SOAP response from mock CMS service
+- Converted SOAP XML response → JSON
+- Successfully published the JSON message to Kafka topic `order-created`
+- Full end-to-end flow: REST → SOAP → Kafka now working
+
+**Key Logs (Proof of Success)**
