@@ -1,5 +1,0 @@
-• HTTPS used for all client-server communication
-• JWT used for authentication
-• Internal services run in a secure network
-• Kafka access limited to authorized services
-• Credentials stored using environment variables
