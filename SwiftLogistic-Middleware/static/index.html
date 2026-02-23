@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SwiftTrack - Client Demo</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #status { margin-top: 20px; padding: 15px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>SwiftLogistics Client Portal (Demo)</h1>
+  
+  <button onclick="submitOrder()">Submit Sample Order</button>
+  
+  <div>
+    <label>Order ID: </label>
+    <input id="orderId" placeholder="Enter order ID after submit" />
+    <button onclick="connectWebSocket()">Connect to Updates</button>
+  </div>
+
+  <div id="status">Status will appear here...</div>
+
+  <script>
+    let ws = null;
+    let currentOrderId = null;
+
+    async function submitOrder() {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          client_id: "CLI-001",
+          items: ["Laptop", "Charger"],
+          addresses: [{street:"No 12", city:"Kandy", postal_code:"20000"}]
+        })
+      });
+      const data = await res.json();
+      alert("Order created! ID = " + data.order_id);
+      document.getElementById("orderId").value = data.order_id;
+      currentOrderId = data.order_id;
+    }
+
+    function connectWebSocket() {
+      const orderId = document.getElementById("orderId").value;
+      if (!orderId) return alert("Enter order ID first");
+
+      ws = new WebSocket(`ws://localhost:8000/ws/status/${orderId}`);
+
+      ws.onopen = () => {
+        document.getElementById("status").innerHTML = "WebSocket connected. Waiting for updates...";
+      };
+
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        document.getElementById("status").innerHTML = `
+          <strong>Status:</strong> ${data.status}<br>
+          <strong>Details:</strong> ${data.details || "No details"}
+        `;
+      };
+
+      ws.onclose = () => {
+        document.getElementById("status").innerHTML += "<br>Connection closed.";
+      };
+    }
+  </script>
+</body>
+</html>
